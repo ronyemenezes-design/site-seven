@@ -1,0 +1,42 @@
+# Baixa as fontes oficiais (IBGE e Receita) para conferência do formato.
+name: Baixar fontes oficiais (CNAE e Simples)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar
+        run: |
+          mkdir -p brutos
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+          curl -sSL -A "$UA" -o brutos/ibge-subclasses.json "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses" || true
+          for v in compilado multivigente anotado; do
+            curl -sSL -A "$UA" -o "brutos/cgsn140-$v.html" "http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278&visao=$v" || true
+          done
+          curl -sSL -A "$UA" -o brutos/cgsn140-imprimir.html "http://normas.receita.fazenda.gov.br/sijut2consulta/imprimir.action?visao=compilado&idAto=92278" || true
+          ls -la brutos
+          python3 - <<'PY'
+          import json,re,glob
+          try:
+              d=json.load(open('brutos/ibge-subclasses.json')); print('IBGE subclasses:',len(d)); print(json.dumps(d[0],ensure_ascii=False)[:1500])
+          except Exception as e: print('IBGE erro',e)
+          for f in sorted(glob.glob('brutos/cgsn140-*.html')):
+              s=open(f,encoding='latin-1').read()
+              t=re.search(r'<title>(.*?)</title>',s,re.S)
+              print(f, len(s), (t.group(1).strip()[:120] if t else '-'), 'ANEXO VI' in s.upper(), len(re.findall(r'\d{4}-\d/\d{2}',s)))
+          PY
+      - name: Guardar na branch dados-brutos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan dados-brutos
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name brutos -exec rm -rf {} +
+          git add brutos && git commit -q -m "Fontes oficiais brutas" && git push -f origin dados-brutos
