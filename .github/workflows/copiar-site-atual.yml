@@ -1,0 +1,36 @@
+# Copia o site atual (contecomseven.com.br) arquivo por arquivo para a branch "copia-original".
+name: Copiar site atual
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Instalar navegador
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Copiar o site
+        run: node tools/copiar-site.js copia
+      - name: Guardar na branch copia-original
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan copia-original
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name copia -exec rm -rf {} +
+          cp -r copia/. .
+          rm -rf copia node_modules package.json package-lock.json
+          git add -A
+          git commit -q -m "Cópia do site atual contecomseven.com.br"
+          git push -f origin copia-original
