@@ -297,11 +297,13 @@ details p{padding:0 0 20px;color:var(--muted)}
 .contato h2{color:#fff;margin-bottom:14px}
 .contato .tag{color:var(--teal2)}
 .contato .intro{color:#c9d3de;max-width:640px;margin-bottom:40px;font-size:17px}
-.ct{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .ct a,.ct div{display:block;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:26px;transition:border-color .2s}
 .ct a:hover{border-color:var(--teal2)}
 .ct .ic{width:48px;height:48px;border-radius:10px;background:var(--teal);display:grid;place-items:center;margin-bottom:16px}
-.ct h3{color:#fff;font-size:18px;margin-bottom:6px;overflow-wrap:anywhere}
+.ct h3{color:#fff;font-size:18px;margin-bottom:6px}
+.ct .email{white-space:nowrap;font-size:clamp(13px,1.6vw,18px);letter-spacing:-.01em}
+@media(max-width:820px){.ct .email{font-size:clamp(13px,4.3vw,18px)}}
 .ct p{color:#b8c4d1;font-size:14px}
 @media(max-width:820px){.ct{grid-template-columns:1fr}}
 </style>
@@ -316,10 +318,13 @@ details p{padding:0 0 20px;color:var(--muted)}
         <h3>(94) 98449-4806</h3><p>Atendimento rápido pelo telefone ou WhatsApp.</p></a>
       <a class="rv grow" href="mailto:contabilidade@contecomseven.com.br">
         <span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-        <h3>contabilidade@contecomseven.com.br</h3><p>Fale conosco por e-mail.</p></a>
+        <h3 class="email">contabilidade@contecomseven.com.br</h3><p>Fale conosco por e-mail.</p></a>
       <a class="rv grow" href="https://www.google.com/maps/search/?api=1&query=Av.+Frei+Raimundo+Lambezart,+2106,+Cidade+Nova,+Marab%C3%A1+-+PA" target="_blank" rel="noopener">
         <span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
         <h3>Av. Frei Raimundo Lambezart, 2106</h3><p>Cidade Nova, Marabá - PA, 68501-680. Atendimento presencial: seg. a sex., 8h às 12h e 14h às 18h.</p></a>
+      <a class="rv grow" href="https://www.instagram.com/contecomseven/" target="_blank" rel="noopener">
+        <span class="ic"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff"/></svg></span>
+        <h3>@contecomseven</h3><p>Siga a Seven no Instagram: novidades, prazos e dicas para a sua empresa.</p></a>
     </div>
     <div class="mapa rv"><iframe title="Mapa: Seven Contabilidade em Marabá" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Av.%20Frei%20Raimundo%20Lambezart%2C%202106%20-%20Cidade%20Nova%2C%20Marab%C3%A1%20-%20PA%2C%2068501-680&t=m&z=15&output=embed"></iframe></div>
   </div>
@@ -364,7 +369,7 @@ footer .base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <p>Segunda a sexta<br>8h às 12h | 14h às 18h</p>
         <h4 style="margin-top:20px">Redes</h4>
         <ul>
-          <li><a href="https://www.instagram.com/contecomseven" target="_blank" rel="noopener">Instagram @contecomseven</a></li>
+          <li><a href="https://www.instagram.com/contecomseven/" target="_blank" rel="noopener">Instagram @contecomseven</a></li>
           <li><a href="https://wa.me/5594984494806" target="_blank" rel="noopener">WhatsApp (94) 98449-4806</a></li>
         </ul>
       </div>
