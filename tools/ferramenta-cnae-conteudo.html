@@ -250,7 +250,7 @@ const pct=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDi
 const FX=['Até R$ 180.000,00','De R$ 180.000,01 a R$ 360.000,00','De R$ 360.000,01 a R$ 720.000,00','De R$ 720.000,01 a R$ 1.800.000,00','De R$ 1.800.000,01 a R$ 3.600.000,00','De R$ 3.600.000,01 a R$ 4.800.000,00'];
 function regra(id){ return AX.regras.find(r=>id.startsWith(r.p)) }
 function tabela(k,rbt){ const T=AX.tabelas[k]; let fx=-1; if(rbt>0) fx=T.f.findIndex(f=>rbt<=f[0]);
-  return '<h4>'+T.nome+'</h4><table><tr><th>Receita em 12 meses</th><th>Alíquota nominal</th><th>Parcela a deduzir</th></tr>'+T.f.map((f,i)=>'<tr'+(i===fx?' class="atual"':'')+'><td>'+(i+1)+'ª faixa: '+FX[i].replace('R$ ','')+'</td><td>'+pct(f[1])+'</td><td>'+(f[2]?brl(f[2]):'—')+'</td></tr>').join('')+'</table>' }
+  return '<h4>'+T.nome+'</h4><table><tr><th>Receita em 12 meses</th><th>Alíquota nominal</th><th>Parcela a deduzir</th></tr>'+T.f.map((f,i)=>'<tr'+(i===fx?' class="atual"':'')+'><td>'+(i+1)+'ª faixa: '+FX[i].replaceAll('R$ ','')+'</td><td>'+pct(f[1])+'</td><td>'+(f[2]?brl(f[2]):'—')+'</td></tr>').join('')+'</table>' }
 function efetiva(k,rbt){ const T=AX.tabelas[k]; const f=T.f.find(f=>rbt<=f[0]); if(!f) return null; return Math.max(0,(rbt*f[1]/100-f[2])/rbt*100) }
 const DESC={I:['Anexo I','Comércio','I'],II:['Anexo II','Indústria','II'],III:['Anexo III','Serviços','III'],III_ICMS:['Anexo III','Serviços com ICMS no lugar do ISS (§ 5º-E)','III'],III_LOC:['Anexo III','Locação de bens móveis, sem ISS','III'],IV:['Anexo IV','Serviços — CPP paga fora do DAS','IV'],FR:['Anexo III ou V','Depende do Fator R','III'],'?':['A definir','Fale com a Seven','III']};
 function enquadramento(id,st){
