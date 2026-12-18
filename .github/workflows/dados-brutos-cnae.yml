@@ -16,18 +16,20 @@ jobs:
         run: |
           mkdir -p brutos
           UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
-          curl -sSL -A "$UA" -o brutos/ibge-subclasses.json "https://servicodados.ibge.gov.br/api/v2/cnae/subclasses" || true
-          for v in compilado multivigente anotado; do
-            curl -sSL -A "$UA" -o "brutos/cgsn140-$v.html" "http://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=92278&visao=$v" || true
-          done
-          curl -sSL -A "$UA" -o brutos/cgsn140-imprimir.html "http://normas.receita.fazenda.gov.br/sijut2consulta/imprimir.action?visao=compilado&idAto=92278" || true
+          get(){ curl -sSL --max-time 90 -A "$UA" -o "brutos/$1" "$2" || echo "falhou $1"; }
+          get rfb-link.html "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/92278?visao=compilado"
+          get rfb-print.html "http://normas.receita.fazenda.gov.br/sijut2consulta/imprimir.action?visao=compilado&idAto=92278"
+          get rfb-api.json "https://normasinternet2.receita.fazenda.gov.br/api/ato/92278?visao=compilado"
+          get legisweb.html "https://www.legisweb.com.br/legislacao/?id=360430"
+          get normasbrasil.html "https://www.normasbrasil.com.br/norma/?id=360430"
+          get lefisc-anexo7.html "https://www.lefisc.com.br/sn/arquivos/ambiguos.htm"
           ls -la brutos
           python3 - <<'PY'
           import json,re,glob
           try:
               d=json.load(open('brutos/ibge-subclasses.json')); print('IBGE subclasses:',len(d)); print(json.dumps(d[0],ensure_ascii=False)[:1500])
           except Exception as e: print('IBGE erro',e)
-          for f in sorted(glob.glob('brutos/cgsn140-*.html')):
+          for f in sorted(glob.glob('brutos/*')):
               s=open(f,encoding='latin-1').read()
               t=re.search(r'<title>(.*?)</title>',s,re.S)
               print(f, len(s), (t.group(1).strip()[:120] if t else '-'), 'ANEXO VI' in s.upper(), len(re.findall(r'\d{4}-\d/\d{2}',s)))
