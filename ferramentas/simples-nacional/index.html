@@ -230,6 +230,25 @@ summary{cursor:pointer;font-weight:700}
 .spin{width:18px;height:18px;border:3px solid var(--tealbg);border-top-color:var(--teal);border-radius:50%;display:inline-block;animation:g .8s linear infinite;vertical-align:-4px;margin-right:8px}
 @keyframes g{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
+.enq{margin-top:18px;border:1px solid var(--linha);border-radius:12px;overflow:hidden}
+.enq .topo{background:var(--navy);color:#fff;padding:16px 18px}
+.enq .topo .rot{font-size:12px;letter-spacing:.5px;text-transform:uppercase;opacity:.8;font-weight:700}
+.enq .topo .anx{font-size:22px;font-weight:800;margin-top:2px}
+.enq .corpo{padding:16px 18px;font-size:14.5px}
+.enq .corpo p{margin:0 0 10px}
+.enq .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.enq .chip{font-size:12.5px;font-weight:700;border-radius:20px;padding:4px 12px;background:var(--tealbg);color:var(--navy)}
+.enq .chip.sim{background:#FFF4D6;color:#9A6700}.enq .chip.nao{background:#E2F4EB;color:#0A7D4B}
+.enq table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+.enq th,.enq td{padding:7px 8px;border-bottom:1px solid var(--linha);text-align:right}
+.enq th:first-child,.enq td:first-child{text-align:left}
+.enq th{background:var(--fundo);font-weight:700}
+.enq .tabs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.enq .tabs{grid-template-columns:1fr}}
+.enq h4{margin:14px 0 4px;font-size:14.5px}
+.enq .fund{font-size:12.5px;color:var(--cinza);margin-top:10px}
+.enq tr.atual td{background:#D5EEEF;font-weight:700}
+
 #ficha{scroll-margin-top:90px}
 
 .seven-tool{font-family:inherit;color:var(--navy);background:var(--fundo);padding:0 0 30px}
@@ -317,6 +336,7 @@ summary{cursor:pointer;font-weight:700}
         <h2 id="fDesc"></h2>
         <div class="hier" id="fHier"></div>
         <div class="status" id="fStatus"></div>
+        <div id="fEnq" class="enq"></div>
         <h3>Atividades que este CNAE abrange</h3>
         <ul class="atv" id="fAtv"></ul>
         <details id="fObsBox"><summary>O que a classe compreende e o que não compreende (IBGE)</summary><div class="obs" id="fObs"></div></details>
@@ -324,13 +344,12 @@ summary{cursor:pointer;font-weight:700}
     </div>
     <aside class="lado">
       <div class="card"><h3>Pode ser MEI?</h3><div id="fMei"></div></div>
-      <div class="card fr">
-        <h3>Fator R (Anexo III ou V)</h3>
-        <p style="font-size:14px;margin:0">Em vários serviços intelectuais e de saúde, a tributação no Simples depende da folha: se a folha dos últimos 12 meses (incluindo pró-labore e encargos) for <b>28% ou mais</b> da receita, a empresa vai para o <b>Anexo III</b>; abaixo disso, <b>Anexo V</b>, mais caro.</p>
-        <label for="frFolha">Folha de salários + pró-labore + encargos (12 meses), R$</label><input id="frFolha" inputmode="decimal" placeholder="Ex.: 60.000,00">
-        <label for="frRec">Receita bruta (12 meses), R$</label><input id="frRec" inputmode="decimal" placeholder="Ex.: 200.000,00">
-        <div class="res" id="frRes">Preencha os dois campos para calcular.</div>
-        <p style="font-size:12px;color:var(--cinza);margin:10px 0 0">O Fator R só se aplica às atividades previstas na LC 123/2006, art. 18, §§ 5º-J e 5º-M. Confirme com a Seven se ele vale para o seu caso.</p>
+      <div class="card fr" id="simCard">
+        <h3>Simule o imposto no Simples</h3>
+        <label for="frRec">Receita bruta dos últimos 12 meses (RBT12), R$</label><input id="frRec" inputmode="decimal" placeholder="Ex.: 360.000,00">
+        <div id="frFolhaBox"><label for="frFolha">Folha dos últimos 12 meses (salários + pró-labore + encargos), R$</label><input id="frFolha" inputmode="decimal" placeholder="Ex.: 100.000,00"></div>
+        <div class="res" id="frRes">Preencha os campos para calcular.</div>
+        <p style="font-size:12px;color:var(--cinza);margin:10px 0 0">Alíquota efetiva = (RBT12 × alíquota nominal − parcela a deduzir) ÷ RBT12 (LC 123/2006, art. 18, § 1º-A). Simulação sem retenções, ICMS-ST ou receitas de exportação.</p>
       </div>
       <div class="card fale"><h3>Fale com a Seven</h3><p>Quer saber qual o melhor enquadramento para a sua empresa? A gente analisa o seu CNAE e a sua realidade.</p><a class="btn" id="fWa" target="_blank" rel="noopener" href="https://wa.me/5594984494806">Conversar no WhatsApp</a></div>
     </aside>
@@ -607,13 +626,13 @@ var ElementorProFrontendConfig = {"ajaxurl":"wp-admin\/admin-ajax.php","nonce":"
 <script>
 const API='https://servicodados.ibge.gov.br/api/v2/cnae/subclasses';
 const WA='https://wa.me/5594984494806?text=';
-let SN=null, TODAS=null;
+let SN=null, TODAS=null, AX=null, ATUAL=null;
 const $=id=>document.getElementById(id);
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const fmt=c=>c.replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cap=s=>{s=(s||'').toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1)};
-async function dadosSN(){ if(!SN){ const r=await fetch('dados/simples.json'); SN=await r.json(); $('fontes').insertAdjacentHTML('beforeend',' Dados do Simples conferidos em '+SN.atualizado_em.split('-').reverse().join('/')+'.'); } return SN }
+async function dadosSN(){ if(!AX){ AX=await (await fetch('dados/anexos.json')).json(); AX.regras.sort((a,b)=>b.p.length-a.p.length) } if(!SN){ const r=await fetch('dados/simples.json'); SN=await r.json(); $('fontes').insertAdjacentHTML('beforeend',' Dados do Simples conferidos em '+SN.atualizado_em.split('-').reverse().join('/')+'.'); } return SN }
 function situacao(id){ if(SN.impeditivos[id]) return 'no'; if(SN.ambiguos[id]) return 'amb'; return 'ok' }
 const ROT={ok:['Permitido','s-ok','#0A7D4B','#E2F4EB'],no:['Impeditivo','s-no','#B42318','#FDECEA'],amb:['Ambíguo','s-amb','#9A6700','#FFF4D6']};
 function estado(h){ $('estado').innerHTML=h }
@@ -662,16 +681,50 @@ async function abrir(id){
   const m=SN.mei[s.id];
   $('fMei').innerHTML = m ? '<p class="mei-sim" style="margin:0 0 6px">Sim, para estas ocupações:</p>'+m.map(o=>'<div class="ocup">'+esc(cap(o.o))+'<br>'+(o.iss==='S'?'<span class="tag">ISS</span>':'')+(o.icms==='S'?'<span class="tag">ICMS</span>':'')+(o.t==='B'?'<span class="tag">MEI caminhoneiro</span>':'')+'</div>').join('')+'<p style="font-size:12px;color:var(--cinza);margin:8px 0 0">O MEI só pode exercer as ocupações do Anexo XI da Resolução CGSN nº 140/2018.</p>'
     : '<p class="mei-nao" style="margin:0 0 6px">Não.</p><p style="font-size:14px;margin:0">Este CNAE não aparece na lista de ocupações permitidas ao MEI (Anexo XI da Resolução CGSN nº 140/2018).'+(st!=='no'?' A empresa pode ser ME ou EPP.':'')+'</p>';
+  enquadramento(s.id,st);
   $('fWa').href=WA+encodeURIComponent('Olá! Consultei o CNAE '+fmt(s.id)+' ('+cap(s.descricao)+') no site da Seven e gostaria de uma orientação sobre o enquadramento da minha empresa.');
   $('ficha').hidden=false; $('ficha').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 const num=v=>{v=(v||'').replace(/[^\d,.-]/g,''); if(v.includes(',')) v=v.replace(/\./g,'').replace(',','.'); return parseFloat(v)};
-function fatorR(){ const f=num($('frFolha').value), r=num($('frRec').value);
-  if(!(f>=0)||!(r>0)){ $('frRes').textContent='Preencha os dois campos para calcular.'; return }
-  const p=f/r*100, ok=p>=28;
-  $('frRes').innerHTML='Fator R = '+p.toLocaleString('pt-BR',{maximumFractionDigits:2})+'% → <b style="color:'+(ok?'#0A7D4B':'#B42318')+'">'+(ok?'Anexo III':'Anexo V')+'</b>'+(ok?'':'<br><span style="font-size:12.5px">Para chegar a 28% seria preciso uma folha de R$ '+(r*0.28).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' em 12 meses.</span>') }
-['frFolha','frRec'].forEach(i=>$(i).addEventListener('input',fatorR));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const pct=v=>v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+const FX=['Até R$ 180.000,00','De R$ 180.000,01 a R$ 360.000,00','De R$ 360.000,01 a R$ 720.000,00','De R$ 720.000,01 a R$ 1.800.000,00','De R$ 1.800.000,01 a R$ 3.600.000,00','De R$ 3.600.000,01 a R$ 4.800.000,00'];
+function regra(id){ return AX.regras.find(r=>id.startsWith(r.p)) }
+function tabela(k,rbt){ const T=AX.tabelas[k]; let fx=-1; if(rbt>0) fx=T.f.findIndex(f=>rbt<=f[0]);
+  return '<h4>'+T.nome+'</h4><table><tr><th>Receita em 12 meses</th><th>Alíquota nominal</th><th>Parcela a deduzir</th></tr>'+T.f.map((f,i)=>'<tr'+(i===fx?' class="atual"':'')+'><td>'+(i+1)+'ª faixa: '+FX[i].replace('R$ ','')+'</td><td>'+pct(f[1])+'</td><td>'+(f[2]?brl(f[2]):'—')+'</td></tr>').join('')+'</table>' }
+function efetiva(k,rbt){ const T=AX.tabelas[k]; const f=T.f.find(f=>rbt<=f[0]); if(!f) return null; return Math.max(0,(rbt*f[1]/100-f[2])/rbt*100) }
+const DESC={I:['Anexo I','Comércio','I'],II:['Anexo II','Indústria','II'],III:['Anexo III','Serviços','III'],III_ICMS:['Anexo III','Serviços com ICMS no lugar do ISS (§ 5º-E)','III'],III_LOC:['Anexo III','Locação de bens móveis, sem ISS','III'],IV:['Anexo IV','Serviços — CPP paga fora do DAS','IV'],FR:['Anexo III ou V','Depende do Fator R','III'],'?':['A definir','Fale com a Seven','III']};
+function enquadramento(id,st){
+  ATUAL=null;
+  if(st==='no'){ $('fEnq').innerHTML=''; $('simCard').hidden=true; return }
+  const r=regra(id); if(!r){ $('fEnq').innerHTML=''; $('simCard').hidden=true; return }
+  ATUAL=r; $('simCard').hidden=false; $('frFolhaBox').hidden=(r.c!=='FR');
+  const d=DESC[r.c]||DESC['?'], fr=r.c==='FR';
+  const chips='<div class="chips"><span class="chip">'+d[1]+'</span><span class="chip '+(fr?'sim':'nao')+'">'+(fr?'Sujeito ao Fator R':'Não depende do Fator R')+'</span>'+(r.c==='IV'?'<span class="chip sim">CPP (20% INSS) fora do DAS</span>':'')+(r.c==='III_ICMS'||r.c==='I'||r.c==='II'?'<span class="chip">ICMS dentro do DAS</span>':'')+(r.c==='III'||r.c==='IV'||fr?'<span class="chip">ISS dentro do DAS</span>':'')+'</div>';
+  let txt=r.n?'<p>'+esc(r.n)+'</p>':'';
+  if(st==='amb') txt='<p><b>CNAE ambíguo:</b> o enquadramento abaixo vale para a parte permitida da atividade.</p>'+txt;
+  if(fr) txt+='<p><b>Como funciona o Fator R:</b> divida a folha dos últimos 12 meses (salários, pró-labore, FGTS e INSS patronal) pela receita bruta dos últimos 12 meses. Se der <b>28% ou mais</b>, a empresa paga pelo <b>Anexo III</b>; se der menos, pelo <b>Anexo V</b> (LC 123/2006, art. 18, §§ 5º-J e 5º-M). O cálculo é refeito todo mês.</p>';
+  if(r.c==='IV') txt+='<p><b>Atenção:</b> no Anexo IV, além do DAS, a empresa recolhe a CPP (20% sobre a folha e o pró-labore) em GPS/DCTFWeb (LC 123/2006, art. 18, § 5º-C).</p>';
+  const tabs=fr?'<div class="tabs"><div>'+tabela('III',0)+'</div><div>'+tabela('V',0)+'</div></div>':(r.c==='?'?'':tabela(d[2],0));
+  $('fEnq').innerHTML='<div class="topo"><div class="rot">Enquadramento no Simples Nacional</div><div class="anx">'+d[0]+'</div></div><div class="corpo">'+chips+txt+'<div id="fTabs">'+tabs+'</div><div class="fund">Fundamento: '+esc(r.f)+'. Tabelas: Anexos I a V da LC 123/2006 (redação da LC 155/2016) e da Resolução CGSN nº 140/2018. O enquadramento depende da atividade efetivamente exercida e da descrição no contrato social; o código CNAE é um indicativo.</div></div>';
+  simular();
+}
+function simular(){
+  if(!ATUAL) return; const rec=num($('frRec').value), fol=num($('frFolha').value), fr=ATUAL.c==='FR';
+  const d=DESC[ATUAL.c]||DESC['?'];
+  if(!(rec>0)){ $('frRes').textContent='Preencha os campos para calcular.'; return }
+  if(rec>4800000){ $('frRes').innerHTML='Receita acima de R$ 4,8 milhões em 12 meses: fora do limite do Simples Nacional.'; return }
+  let k=d[2], extra='';
+  if(fr){ if(!(fol>=0)){ $('frRes').textContent='Informe também a folha dos 12 meses.'; return }
+    const p=fol/rec*100; k=p>=28?'III':'V';
+    extra='Fator R = <b>'+pct(p)+'</b> → <b style="color:'+(k==='III'?'#0A7D4B':'#B42318')+'">Anexo '+k+'</b><br>';
+    if(k==='V'){ const e3=efetiva('III',rec), e5=efetiva('V',rec); extra+='<span style="font-size:12.5px">Com folha de '+brl(rec*0.28)+' (28%), a alíquota cairia de '+pct(e5)+' para '+pct(e3)+'.</span><br>' } }
+  const e=efetiva(k,rec);
+  $('frRes').innerHTML=extra+'Alíquota efetiva: <b>'+pct(e)+'</b><br>DAS estimado sobre '+brl(rec/12)+' de faturamento mensal: <b>'+brl(rec/12*e/100)+'</b>'+(ATUAL.c==='IV'?'<br><span style="font-size:12.5px">+ CPP de 20% sobre folha e pró-labore, paga à parte.</span>':'');
+  const tb=$('fTabs'); if(tb){ tb.innerHTML=fr?'<div class="tabs"><div>'+tabela('III',rec)+'</div><div>'+tabela('V',rec)+'</div></div>':(ATUAL.c==='?'?'':tabela(k,rec)) }
+}
+['frFolha','frRec'].forEach(i=>$(i).addEventListener('input',simular));
 
 $('form').addEventListener('submit',e=>{e.preventDefault();buscar($('q').value)});
 $('lista').addEventListener('click',e=>{const b=e.target.closest('button[data-id]'); if(b) abrir(b.dataset.id)});

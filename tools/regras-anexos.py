@@ -23,6 +23,7 @@ r('4512 4530706 4542101 461','FR',B+', § 5º-I, VII','Representação comercial
 r('49 50 51 52 53','III',B+', § 5º-F')
 r('4921301 4923 4929901 4924','III',B+', § 5º-B, XIII','Transporte municipal de passageiros: Anexo III com ISS.')
 r('4921302 4929902 4929903 4929904 4930202 5011 5012 5021 5022 5091 5099','III_ICMS',B+', § 5º-E','Transporte intermunicipal/interestadual: Anexo III, mas sem ISS e com o ICMS do Anexo I (§ 5º-E).')
+r('5091201','III',B+', § 5º-F','Travessia dentro do município: Anexo III com ISS.')
 r('4930201','III',B+', § 5º-F','Transporte municipal de cargas: Anexo III com ISS.')
 r('4930203 4930204','III',B+', §§ 5º-E e 5º-F','Se o transporte for dentro do município: Anexo III com ISS. Se for intermunicipal ou interestadual: Anexo III com ICMS no lugar do ISS (§ 5º-E).')
 r('5250','FR',B+', § 5º-I, XI','Agenciamento de cargas: Anexo V, ou Anexo III se o Fator R for de 28% ou mais.')
