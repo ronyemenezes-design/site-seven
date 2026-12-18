@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consulta de CNAE no Simples Nacional | Seven Contabilidade</title>
+<meta name="description" content="Digite o código ou a atividade e veja a descrição oficial do CNAE, se ele é permitido no Simples Nacional e se pode ser MEI. Ferramenta gratuita da Seven Contabilidade, Marabá - PA.">
+<link rel="icon" href="../../wp-content/uploads/2025/11/cropped-LOGO-SEVEN-1-32x32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#001C37;--teal:#008488;--teal2:#00A3A8;--teal3:#4DB8BB;--tealbg:#D5EEEF;--cinza:#737278;--linha:#E3E8EE;--fundo:#F4F7F9;
+--ok:#0A7D4B;--okbg:#E2F4EB;--no:#B42318;--nobg:#FDECEA;--amb:#9A6700;--ambbg:#FFF4D6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--navy);background:var(--fundo);line-height:1.55}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{background:var(--navy);position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+header img{height:40px;width:auto;display:block}
+header nav{display:flex;gap:22px;flex-wrap:wrap}
+header nav a{color:#fff;text-decoration:none;font-weight:500;font-size:15px}
+header nav a:hover,header nav a.ativo{color:var(--teal3)}
+@media(max-width:720px){header nav .opc{display:none}header img{height:32px}}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,#00334f 60%,var(--teal) 140%);color:#fff;padding:56px 0 96px}
+.selo{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:5px 14px;border-radius:30px;font-size:13px;font-weight:600;letter-spacing:.3px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:16px 0 12px;font-weight:800}
+.hero p{max-width:720px;font-size:17px;opacity:.9;margin:0}
+.busca{margin-top:-60px;background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(0,28,55,.14);padding:26px}
+.busca label{font-weight:700;font-size:15px}
+.campo{display:flex;gap:10px;margin-top:10px}
+.campo input{flex:1;font:inherit;font-size:17px;padding:15px 18px;border:2px solid var(--linha);border-radius:10px;outline:none;color:var(--navy);min-width:0}
+.campo input:focus{border-color:var(--teal)}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:0 26px;background:var(--teal);color:#fff;cursor:pointer;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:hover{background:var(--teal2)}
+.campo .btn{min-height:56px}
+.dica{font-size:13px;color:var(--cinza);margin-top:10px}
+.dica button{font:inherit;font-size:13px;background:var(--tealbg);color:var(--navy);border:0;border-radius:20px;padding:3px 11px;margin:2px;cursor:pointer}
+#estado{margin:22px 0 0;font-size:15px;color:var(--cinza)}
+.lista{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.lista button{width:100%;text-align:left;font:inherit;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:12px 16px;cursor:pointer;display:flex;gap:14px;align-items:center;color:var(--navy)}
+.lista button:hover{border-color:var(--teal);box-shadow:0 4px 14px rgba(0,132,136,.12)}
+.lista .cod{font-weight:700;color:var(--teal);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lista .desc{flex:1;font-size:15px}
+.lista .mini{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.ficha{margin-top:26px;display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
+@media(max-width:900px){.ficha{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:14px;border:1px solid var(--linha);padding:24px}
+.card h2{margin:0 0 4px;font-size:24px;line-height:1.25}
+.card h3{font-size:16px;margin:22px 0 8px;color:var(--navy)}
+.codigo{font-size:15px;font-weight:700;color:var(--teal);letter-spacing:.5px}
+.hier{font-size:13px;color:var(--cinza);margin-top:8px}
+.hier b{color:var(--navy);font-weight:600}
+.status{border-radius:12px;padding:18px 18px 16px;margin-top:18px}
+.status .tit{font-weight:800;font-size:19px;display:flex;align-items:center;gap:8px}
+.status p{margin:6px 0 0;font-size:14.5px}
+.s-ok{background:var(--okbg);color:var(--ok)}.s-no{background:var(--nobg);color:var(--no)}.s-amb{background:var(--ambbg);color:var(--amb)}
+.s-ok p,.s-no p,.s-amb p{color:var(--navy)}
+.atv{columns:2;column-gap:28px;padding-left:18px;margin:0;font-size:14px}
+@media(max-width:640px){.atv{columns:1}}
+.atv li{break-inside:avoid;margin-bottom:3px}
+details{border-top:1px solid var(--linha);padding-top:12px;margin-top:16px}
+summary{cursor:pointer;font-weight:700}
+.obs{white-space:pre-line;font-size:14px;color:#2b3b4d}
+.lado .card{margin-bottom:18px}
+.lado h3{margin-top:0}
+.mei-sim{color:var(--ok);font-weight:800}.mei-nao{color:var(--no);font-weight:800}
+.ocup{font-size:14px;padding:8px 0;border-bottom:1px dashed var(--linha)}
+.ocup:last-child{border:0}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;background:var(--tealbg);border-radius:20px;padding:1px 8px;margin-right:4px}
+.fr label{display:block;font-size:13px;font-weight:600;margin-top:10px}
+.fr input{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--linha);border-radius:8px;font-size:15px}
+.fr input:focus{border-color:var(--teal);outline:none}
+.fr .res{margin-top:12px;font-size:14px;border-radius:8px;padding:10px 12px;background:var(--fundo)}
+.fale{background:var(--navy);color:#fff}
+.fale h3{color:#fff}
+.fale p{font-size:14px;opacity:.9}
+.fale .btn{width:100%;min-height:50px;background:#25D366;color:#06301a}
+.fale .btn:hover{background:#3be07a}
+.reforma{margin-top:26px;background:#fff;border-left:6px solid var(--teal);border-radius:12px;padding:20px 22px;border-top:1px solid var(--linha);border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.reforma h2{margin:0 0 6px;font-size:19px}
+.reforma p{margin:6px 0;font-size:14.5px}
+.legenda{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+@media(max-width:760px){.legenda{grid-template-columns:1fr}}
+.legenda div{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:16px;font-size:14px}
+.legenda b{display:block;font-size:15px;margin-bottom:4px}
+.fontes{font-size:12.5px;color:var(--cinza);margin:30px 0 0}
+footer{background:var(--navy);color:#cfd8e3;margin-top:48px;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:#fff;text-decoration:none}
+.spin{width:18px;height:18px;border:3px solid var(--tealbg);border-top-color:var(--teal);border-radius:50%;display:inline-block;animation:g .8s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes g{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+#ficha{scroll-margin-top:90px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../../"><img src="../../wp-content/uploads/2025/11/LOGO-SEVEN-2-1-1024x321.png" alt="Seven Contabilidade"></a>
+  <nav><a class="opc" href="../../#inicio">Início</a><a class="opc" href="../../#servicos">Serviços</a><a class="ativo" href="./">Consulta CNAE</a><a href="../../#contato">Contato</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="selo">Ferramentas Seven · gratuito</span>
+  <h1>Consulta de CNAE no Simples Nacional</h1>
+  <p>Digite o código ou a atividade e veja a descrição oficial do IBGE, se o CNAE é permitido no Simples Nacional e se a atividade pode ser MEI.</p>
+</div></section>
+
+<main class="wrap">
+  <form class="busca" id="form" autocomplete="off">
+    <label for="q">Código CNAE ou descrição da atividade</label>
+    <div class="campo"><input id="q" type="search" placeholder="Ex.: 6920-6/01, 4781400 ou “salão de beleza”" required><button class="btn" type="submit">Consultar</button></div>
+    <div class="dica">Exemplos: <button type="button" data-q="9602-5/01">9602-5/01</button><button type="button" data-q="consultório odontológico">consultório odontológico</button><button type="button" data-q="4781-4/00">4781-4/00</button><button type="button" data-q="desenvolvimento de software">desenvolvimento de software</button></div>
+    <div id="estado" aria-live="polite"></div>
+    <ul class="lista" id="lista"></ul>
+  </form>
+
+  <section id="ficha" class="ficha" hidden>
+    <div>
+      <div class="card">
+        <div class="codigo" id="fCod"></div>
+        <h2 id="fDesc"></h2>
+        <div class="hier" id="fHier"></div>
+        <div class="status" id="fStatus"></div>
+        <h3>Atividades que este CNAE abrange</h3>
+        <ul class="atv" id="fAtv"></ul>
+        <details id="fObsBox"><summary>O que a classe compreende e o que não compreende (IBGE)</summary><div class="obs" id="fObs"></div></details>
+      </div>
+    </div>
+    <aside class="lado">
+      <div class="card"><h3>Pode ser MEI?</h3><div id="fMei"></div></div>
+      <div class="card fr">
+        <h3>Fator R (Anexo III ou V)</h3>
+        <p style="font-size:14px;margin:0">Em vários serviços intelectuais e de saúde, a tributação no Simples depende da folha: se a folha dos últimos 12 meses (incluindo pró-labore e encargos) for <b>28% ou mais</b> da receita, a empresa vai para o <b>Anexo III</b>; abaixo disso, <b>Anexo V</b>, mais caro.</p>
+        <label for="frFolha">Folha de salários + pró-labore + encargos (12 meses), R$</label><input id="frFolha" inputmode="decimal" placeholder="Ex.: 60.000,00">
+        <label for="frRec">Receita bruta (12 meses), R$</label><input id="frRec" inputmode="decimal" placeholder="Ex.: 200.000,00">
+        <div class="res" id="frRes">Preencha os dois campos para calcular.</div>
+        <p style="font-size:12px;color:var(--cinza);margin:10px 0 0">O Fator R só se aplica às atividades previstas na LC 123/2006, art. 18, §§ 5º-J e 5º-M. Confirme com a Seven se ele vale para o seu caso.</p>
+      </div>
+      <div class="card fale"><h3>Fale com a Seven</h3><p>Quer saber qual o melhor enquadramento para a sua empresa? A gente analisa o seu CNAE e a sua realidade.</p><a class="btn" id="fWa" target="_blank" rel="noopener" href="https://wa.me/5594984494806">Conversar no WhatsApp</a></div>
+    </aside>
+  </section>
+
+  <div class="legenda">
+    <div><b style="color:var(--ok)">Permitido</b>O CNAE não está nos Anexos VI nem VII da Resolução CGSN nº 140/2018. A empresa pode optar pelo Simples se cumprir os demais requisitos.</div>
+    <div><b style="color:var(--no)">Impeditivo</b>O CNAE está no Anexo VI. Se constar no CNPJ, como principal ou secundário, a empresa não pode optar pelo Simples Nacional.</div>
+    <div><b style="color:var(--amb)">Ambíguo</b>O CNAE está no Anexo VII: abrange atividades permitidas e impedidas. A empresa pode optar declarando que exerce apenas a parte permitida.</div>
+  </div>
+
+  <section class="reforma">
+    <h2>Reforma Tributária: o que muda para quem está no Simples</h2>
+    <p>Em 2027 a CBS substitui o PIS e a Cofins, e o IBS passa a substituir o ICMS e o ISS aos poucos, até 2033 (EC 132/2023 e LC 214/2025). O Simples Nacional continua existindo.</p>
+    <p>A empresa do Simples poderá escolher entre pagar o IBS e a CBS dentro do DAS ou fora dele, no regime regular. Pagar fora permite que os clientes empresas aproveitem mais crédito. A escolha certa depende de quem são os seus clientes e das suas margens.</p>
+    <p><a id="lnkReforma" href="https://wa.me/5594984494806?text=Ol%C3%A1!%20Quero%20entender%20como%20a%20Reforma%20Tribut%C3%A1ria%20afeta%20a%20minha%20empresa." target="_blank" rel="noopener"><b>Fale com a Seven sobre a Reforma →</b></a></p>
+  </section>
+
+  <p class="fontes" id="fontes">Fontes: descrições e atividades da CNAE 2.3 — IBGE/Concla (servicodados.ibge.gov.br), consultadas em tempo real. Situação no Simples e ocupações do MEI — Resolução CGSN nº 140/2018, Anexos VI, VII e XI, com alterações posteriores. Esta consulta é informativa: além do CNAE, o Simples tem outras vedações (LC 123/2006, art. 3º e art. 17), e o enquadramento da sua empresa deve ser confirmado com um contador.</p>
+</main>
+
+<footer><div class="wrap">
+  <div><b style="color:#fff">Seven Contabilidade</b> · Av. Frei Raimundo Lambezart, 2106, Cidade Nova, Marabá - PA</div>
+  <div><a href="https://wa.me/5594984494806" target="_blank" rel="noopener">(94) 98449-4806</a> · <a href="mailto:contabilidade@contecomseven.com.br">contabilidade@contecomseven.com.br</a> · <a href="https://www.instagram.com/contecomseven/" target="_blank" rel="noopener">@contecomseven</a></div>
+</div></footer>
+
+<script>
+const API='https://servicodados.ibge.gov.br/api/v2/cnae/subclasses';
+const WA='https://wa.me/5594984494806?text=';
+let SN=null, TODAS=null;
+const $=id=>document.getElementById(id);
+const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const fmt=c=>c.replace(/^(\d{4})(\d)(\d{2})$/,'$1-$2/$3');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>{s=(s||'').toLowerCase();return s.charAt(0).toUpperCase()+s.slice(1)};
+async function dadosSN(){ if(!SN){ const r=await fetch('dados/simples.json'); SN=await r.json(); $('fontes').insertAdjacentHTML('beforeend',' Dados do Simples conferidos em '+SN.atualizado_em.split('-').reverse().join('/')+'.'); } return SN }
+function situacao(id){ if(SN.impeditivos[id]) return 'no'; if(SN.ambiguos[id]) return 'amb'; return 'ok' }
+const ROT={ok:['Permitido','s-ok','#0A7D4B','#E2F4EB'],no:['Impeditivo','s-no','#B42318','#FDECEA'],amb:['Ambíguo','s-amb','#9A6700','#FFF4D6']};
+function estado(h){ $('estado').innerHTML=h }
+
+async function buscar(q){
+  q=q.trim(); if(!q) return;
+  $('ficha').hidden=true; $('lista').innerHTML='';
+  const dig=q.replace(/\D/g,'');
+  try{
+    await dadosSN();
+    if(dig.length===7 && /^[\d\s.\-\/]+$/.test(q)){ return abrir(dig) }
+    estado('<span class="spin"></span>Carregando a tabela do IBGE…');
+    if(!TODAS){ const r=await fetch(API); if(!r.ok) throw 0; TODAS=(await r.json()).map(s=>({id:s.id,d:s.descricao,a:(s.atividades||[]),n:norm(s.id+' '+s.descricao+' '+(s.atividades||[]).join(' | '))})) }
+    let res;
+    if(/^\d{2,6}$/.test(dig) && /^[\d\s.\-\/]+$/.test(q)){ res=TODAS.filter(s=>s.id.startsWith(dig)) }
+    else{
+      const termos=norm(q).split(/\s+/).filter(t=>t.length>1);
+      res=TODAS.map(s=>{ if(!termos.every(t=>s.n.includes(t))) return null; let p=0; const nd=norm(s.d); termos.forEach(t=>{ if(nd.includes(t)) p+=5 }); if(nd.startsWith(termos[0])) p+=3; return [p,s] }).filter(Boolean).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+    }
+    if(!res.length){ estado('Nenhum CNAE encontrado para “'+esc(q)+'”. Tente outra palavra ou fale com a Seven.'); return }
+    if(res.length===1) return abrir(res[0].id);
+    estado(res.length+' resultado'+(res.length>1?'s':'')+'. Clique para ver os detalhes'+(res.length>40?' (mostrando os 40 primeiros)':'')+':');
+    $('lista').innerHTML=res.slice(0,40).map(s=>{const st=ROT[situacao(s.id)], m=SN.mei[s.id]?'<span class="mini" style="background:#D5EEEF;color:#001C37">MEI</span>':'';
+      return '<li><button type="button" data-id="'+s.id+'"><span class="cod">'+fmt(s.id)+'</span><span class="desc">'+esc(cap(s.d))+'</span>'+m+'<span class="mini" style="background:'+st[3]+';color:'+st[2]+'">'+st[0]+'</span></button></li>'}).join('');
+  }catch(e){ estado('Não foi possível consultar o IBGE agora. Tente de novo em instantes.') }
+}
+
+async function abrir(id){
+  estado('<span class="spin"></span>Consultando o CNAE '+fmt(id)+'…'); $('lista').innerHTML='';
+  let s;
+  try{ const r=await fetch(API+'/'+id); s=await r.json(); if(Array.isArray(s)) s=s[0]; }catch(e){ s=null }
+  if(!s||!s.id){ estado('O código '+esc(fmt(id))+' não existe na CNAE 2.3 do IBGE. Confira os números.'); return }
+  await dadosSN(); estado('');
+  history.replaceState(null,'','?cnae='+id);
+  const c=s.classe||{}, g=c.grupo||{}, dv=g.divisao||{}, sc=dv.secao||{};
+  $('fCod').textContent='CNAE '+fmt(s.id);
+  $('fDesc').textContent=cap(s.descricao);
+  $('fHier').innerHTML='<b>Seção '+esc(sc.id||'')+'</b> '+esc(cap(sc.descricao))+' › <b>Divisão '+esc(dv.id||'')+'</b> '+esc(cap(dv.descricao))+' › <b>Classe '+esc(c.id||'')+'</b> '+esc(cap(c.descricao));
+  const st=situacao(s.id), r=ROT[st];
+  const txt={ok:'Este CNAE não está nos Anexos VI e VII da Resolução CGSN nº 140/2018. A empresa pode optar pelo Simples Nacional, desde que atenda aos demais requisitos (faturamento, sócios, débitos etc.).',
+    no:'Este CNAE consta no Anexo VI da Resolução CGSN nº 140/2018. Com ele no CNPJ, como atividade principal ou secundária, a empresa não pode optar pelo Simples Nacional.',
+    amb:'Este CNAE consta no Anexo VII da Resolução CGSN nº 140/2018: ele abrange atividades permitidas e impedidas. A empresa pode optar pelo Simples declarando que exerce apenas atividades permitidas, e responde por essa declaração.'}[st];
+  $('fStatus').className='status '+r[1]; $('fStatus').innerHTML='<div class="tit">'+(st==='ok'?'✓':st==='no'?'✕':'!')+' Simples Nacional: '+r[0]+'</div><p>'+txt+'</p>';
+  const atv=s.atividades||[]; $('fAtv').innerHTML=atv.length?atv.map(a=>'<li>'+esc(cap(a))+'</li>').join(''):'<li>O IBGE não lista atividades para esta subclasse.</li>';
+  const ob=(c.observacoes||[]).join('\n\n'); $('fObs').textContent=ob; $('fObsBox').hidden=!ob;
+  const m=SN.mei[s.id];
+  $('fMei').innerHTML = m ? '<p class="mei-sim" style="margin:0 0 6px">Sim, para estas ocupações:</p>'+m.map(o=>'<div class="ocup">'+esc(cap(o.o))+'<br>'+(o.iss==='S'?'<span class="tag">ISS</span>':'')+(o.icms==='S'?'<span class="tag">ICMS</span>':'')+(o.t==='B'?'<span class="tag">MEI caminhoneiro</span>':'')+'</div>').join('')+'<p style="font-size:12px;color:var(--cinza);margin:8px 0 0">O MEI só pode exercer as ocupações do Anexo XI da Resolução CGSN nº 140/2018.</p>'
+    : '<p class="mei-nao" style="margin:0 0 6px">Não.</p><p style="font-size:14px;margin:0">Este CNAE não aparece na lista de ocupações permitidas ao MEI (Anexo XI da Resolução CGSN nº 140/2018).'+(st!=='no'?' A empresa pode ser ME ou EPP.':'')+'</p>';
+  $('fWa').href=WA+encodeURIComponent('Olá! Consultei o CNAE '+fmt(s.id)+' ('+cap(s.descricao)+') no site da Seven e gostaria de uma orientação sobre o enquadramento da minha empresa.');
+  $('ficha').hidden=false; $('ficha').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+const num=v=>{v=(v||'').replace(/[^\d,.-]/g,''); if(v.includes(',')) v=v.replace(/\./g,'').replace(',','.'); return parseFloat(v)};
+function fatorR(){ const f=num($('frFolha').value), r=num($('frRec').value);
+  if(!(f>=0)||!(r>0)){ $('frRes').textContent='Preencha os dois campos para calcular.'; return }
+  const p=f/r*100, ok=p>=28;
+  $('frRes').innerHTML='Fator R = '+p.toLocaleString('pt-BR',{maximumFractionDigits:2})+'% → <b style="color:'+(ok?'#0A7D4B':'#B42318')+'">'+(ok?'Anexo III':'Anexo V')+'</b>'+(ok?'':'<br><span style="font-size:12.5px">Para chegar a 28% seria preciso uma folha de R$ '+(r*0.28).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+' em 12 meses.</span>') }
+['frFolha','frRec'].forEach(i=>$(i).addEventListener('input',fatorR));
+
+$('form').addEventListener('submit',e=>{e.preventDefault();buscar($('q').value)});
+$('lista').addEventListener('click',e=>{const b=e.target.closest('button[data-id]'); if(b) abrir(b.dataset.id)});
+document.querySelectorAll('.dica button').forEach(b=>b.addEventListener('click',()=>{ $('q').value=b.dataset.q; buscar(b.dataset.q) }));
+const ini=new URLSearchParams(location.search).get('cnae'); if(ini){ $('q').value=fmt(ini.replace(/\D/g,'')); buscar(ini) }
+</script>
+</body>
+</html>
