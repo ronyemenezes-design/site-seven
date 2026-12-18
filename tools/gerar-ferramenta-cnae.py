@@ -16,7 +16,7 @@ for sel in ['header','header .wrap','header img','header nav','header nav a','he
             '.hero','.selo','.hero h1','.hero p','footer','footer .wrap','footer a']:
     css=css.replace('\n'+sel+'{', '\n.x-removido '+sel+'{')
 css=re.sub(r'@media\(max-width:720px\)\{header[^}]*\}[^}]*\}\}','',css)
-css=css.replace('.busca{margin-top:-60px;','.busca{margin-top:-70px;position:relative;z-index:2;')
+css=css.replace('.busca{margin-top:-60px;','.busca{margin-top:-40px;position:relative;z-index:2;')
 css+='\n.seven-tool{font-family:inherit;color:var(--navy);background:var(--fundo);padding:0 0 30px}\n.seven-tool .wrap{max-width:1140px}\n'
 
 # --- página inicial
@@ -32,6 +32,7 @@ hero=hero.replace('<span id="inicio" class="seven-ancora"></span>','')
 hero=hero.replace('>Bem-vindo à Seven Contabilidade</h2>','>Ferramentas Seven · gratuito</h2>')
 hero=hero.replace('>Contabilidade moderna, segura e eficiente.</h1>','>Consulta de CNAE no Simples Nacional</h1>')
 hero=re.sub(r'<p data-start="216" data-end="381">.*?</p>','<p>Digite o código ou a atividade e veja a descrição oficial do IBGE, se o CNAE é permitido no Simples Nacional e se a atividade pode ser MEI.</p>',hero,flags=re.S)
+hero=re.sub(r'<div class="elementor-element elementor-element-7b23de3 .*?</a>\s*</div>','',hero,flags=re.S)
 hero=hero.replace('<span class="elementor-button-text">Saber mais</span>','<span class="elementor-button-text">Consultar agora</span>')
 hero=re.sub(r'(class="elementor-button elementor-button-link[^"]*" href=")([^"]*)(")',r'\1#q\3',hero,1).replace('href="#q" target="_blank" rel="noopener"','href="#q"')
 
