@@ -1,0 +1,112 @@
+<!-- Conteúdo da página /suporte. A página final é montada por tools/gerar-paginas.py -->
+<style>
+:root{--navy:#001C37;--teal:#008488;--teal2:#00A3A8;--teal3:#4DB8BB;--tealbg:#D5EEEF;--cinza:#5b6472;--linha:#E3E8EE;--fundo:#F4F7F9}
+.sup *{box-sizing:border-box}
+.sup{color:var(--navy);line-height:1.55}
+.sup .baixar{margin-top:-40px;position:relative;z-index:2;background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(0,28,55,.14);padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+@media(max-width:860px){.sup .baixar{grid-template-columns:1fr}}
+.sup .baixar h2{margin:0 0 6px;font-size:26px;line-height:1.2;color:var(--navy)}
+.sup .baixar p{margin:0;color:var(--cinza);font-size:15.5px}
+.sup .btn-dl{display:flex;align-items:center;gap:14px;background:var(--teal);color:#fff;text-decoration:none;border-radius:12px;padding:16px 22px;font-weight:700;font-size:18px;transition:background .2s,transform .2s}
+.sup .btn-dl:hover{background:var(--teal2);transform:translateY(-2px);color:#fff}
+.sup .btn-dl svg{width:30px;height:30px;fill:#fff;flex:none}
+.sup .btn-dl small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.sup .outros{margin-top:12px;font-size:14px;color:var(--cinza)}
+.sup .outros a{color:var(--teal);font-weight:600;margin-right:14px;white-space:nowrap}
+.sup h3.tit{font-size:22px;margin:44px 0 16px;color:var(--navy)}
+.sup .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.sup .passos{grid-template-columns:1fr}}
+.sup .passo{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:22px}
+.sup .num{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;margin-bottom:10px}
+.sup .passo b{display:block;font-size:17px;margin-bottom:4px}
+.sup .passo p{margin:0;font-size:14.5px;color:var(--cinza)}
+.sup .avisos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:860px){.sup .avisos{grid-template-columns:1fr}}
+.sup .aviso{background:#fff;border:1px solid var(--linha);border-left:5px solid var(--teal);border-radius:12px;padding:20px 22px}
+.sup .aviso h4{margin:0 0 8px;font-size:16px;color:var(--navy)}
+.sup .aviso ol{margin:0;padding-left:20px;font-size:14.5px;color:#2b3b4d}
+.sup .aviso li{margin-bottom:5px}
+.sup .tela{display:inline-block;background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:0 6px;font-weight:600;color:var(--navy)}
+.sup .ajuda{margin-top:30px;background:var(--navy);color:#fff;border-radius:14px;padding:26px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sup .ajuda h4{margin:0 0 4px;font-size:19px;color:#fff}
+.sup .ajuda p{margin:0;opacity:.85;font-size:14.5px}
+.sup .ajuda a{background:#25D366;color:#06301a;text-decoration:none;font-weight:800;border-radius:10px;padding:14px 22px;white-space:nowrap}
+.sup .seg{font-size:13px;color:var(--cinza);margin-top:22px}
+.sup [hidden]{display:none!important}
+</style>
+
+<main class="wrap"><div class="sup">
+  <div class="baixar">
+    <div>
+      <h2 id="supTit">Baixe o Seven Acesso</h2>
+      <p id="supTxt">Programa de suporte remoto da Seven Contabilidade. Não precisa instalar: é só baixar, abrir e informar o número que aparecer ao nosso atendente.</p>
+    </div>
+    <div>
+      <a class="btn-dl" id="btnPrincipal" href="https://github.com/ronyemenezes-design/remotedesk/releases/download/windows/SevenAcesso.exe">
+        <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
+        <span><span id="btnRot">Baixar para Windows</span><small id="btnSub">SevenAcesso.exe</small></span>
+      </a>
+      <div class="outros">Outros sistemas:
+        <a href="https://github.com/ronyemenezes-design/remotedesk/releases/download/windows/SevenAcesso.exe">Windows</a>
+        <a href="https://github.com/ronyemenezes-design/remotedesk/releases/download/mac/SevenAcesso-Mac-AppleSilicon.dmg">Mac (chip Apple M1 ou mais novo)</a>
+        <a href="https://github.com/ronyemenezes-design/remotedesk/releases/download/mac/SevenAcesso-Mac-Intel.dmg">Mac (Intel)</a>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="tit">Como funciona</h3>
+  <div class="passos">
+    <div class="passo"><div class="num">1</div><b>Baixe o programa</b><p>Clique no botão acima. O arquivo vai para a pasta Downloads do seu computador.</p></div>
+    <div class="passo"><div class="num">2</div><b>Abra o arquivo</b><p>Dê dois cliques no arquivo baixado. Se aparecer algum aviso de segurança, veja logo abaixo como liberar.</p></div>
+    <div class="passo"><div class="num">3</div><b>Informe o seu número</b><p>O programa mostra um número de acesso. Passe esse número ao atendente da Seven e deixe a janela aberta durante o atendimento.</p></div>
+  </div>
+
+  <h3 class="tit">Apareceu um aviso? Veja como liberar</h3>
+  <div class="avisos">
+    <div class="aviso" id="avWin">
+      <h4>Windows: “O Windows protegeu o computador”</h4>
+      <ol>
+        <li>Clique em <span class="tela">Mais informações</span>.</li>
+        <li>Clique em <span class="tela">Executar assim mesmo</span>.</li>
+        <li>Se o navegador avisar que o arquivo “não é baixado com frequência”, clique em <span class="tela">⋯</span> e depois em <span class="tela">Manter</span>.</li>
+      </ol>
+    </div>
+    <div class="aviso" id="avMac">
+      <h4>Mac: “não é possível abrir” ou pedido de permissão</h4>
+      <ol>
+        <li>Abra o arquivo .dmg e arraste o Seven Acesso para a pasta Aplicativos.</li>
+        <li>Se o Mac bloquear, vá em <span class="tela">Ajustes do Sistema › Privacidade e Segurança</span> e clique em <span class="tela">Abrir Mesmo Assim</span>.</li>
+        <li>Quando pedir, permita <span class="tela">Gravação de Tela</span> e <span class="tela">Acessibilidade</span> para o Seven Acesso. Sem isso o atendente não consegue ver a tela nem usar o mouse.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="ajuda">
+    <div><h4>Precisa de ajuda para baixar?</h4><p>Chame a Seven no WhatsApp que a gente te orienta passo a passo.</p></div>
+    <a href="https://wa.me/5594984494806?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20o%20suporte%20remoto%20(Seven%20Acesso)." target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+
+  <p class="seg"><b>Segurança:</b> o atendente só acessa o seu computador enquanto o Seven Acesso estiver aberto e você tiver informado o número. Para encerrar o acesso, basta fechar o programa. Nunca passe o seu número de acesso para quem não for da equipe da Seven.</p>
+</div></main>
+
+<script>
+(function(){
+  var B='https://github.com/ronyemenezes-design/remotedesk/releases/download/';
+  var ua=navigator.userAgent||'', plat=(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||'';
+  var mac=/Mac/i.test(plat)||/Macintosh/.test(ua), mobile=/Android|iPhone|iPad/i.test(ua);
+  var $=function(i){return document.getElementById(i)};
+  if(mobile){
+    $('supTit').textContent='Abra esta página no computador';
+    $('supTxt').textContent='O suporte remoto funciona em computadores Windows ou Mac. Abra contecomseven.com.br/suporte no computador que vai receber o atendimento.';
+    $('btnPrincipal').hidden=true; return;
+  }
+  if(mac){
+    var apple=true;
+    try{var c=document.createElement('canvas').getContext('webgl'),d=c&&c.getExtension('WEBGL_debug_renderer_info'),r=d?c.getParameter(d.UNMASKED_RENDERER_WEBGL):'';if(/Intel/i.test(r))apple=false}catch(e){}
+    $('btnPrincipal').href=B+(apple?'mac/SevenAcesso-Mac-AppleSilicon.dmg':'mac/SevenAcesso-Mac-Intel.dmg');
+    $('btnRot').textContent=apple?'Baixar para Mac (chip Apple)':'Baixar para Mac (Intel)';
+    $('btnSub').textContent=apple?'SevenAcesso-Mac-AppleSilicon.dmg':'SevenAcesso-Mac-Intel.dmg';
+    $('avMac').parentNode.insertBefore($('avMac'),$('avWin'));
+  }
+})();
+</script>
