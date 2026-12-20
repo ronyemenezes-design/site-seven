@@ -18,6 +18,13 @@ def gerar(conteudo,saida,R,selo,titulo,texto,titulo_aba,descricao):
     css=re.sub(r'@media\(max-width:720px\)\{header[^}]*\}[^}]*\}\}','',css)
     css=css.replace('.busca{margin-top:-60px;','.busca{margin-top:-40px;position:relative;z-index:2;')
     css+='\n.seven-tool{font-family:inherit;color:var(--navy);background:var(--fundo);padding:0 0 30px}\n.seven-tool .wrap{max-width:1140px}\n'
+    # topo compacto nas páginas internas (a ferramenta aparece logo na primeira tela)
+    css+=('\n.elementor .elementor-element.elementor-element-1e14807{--padding-top:64px;--padding-bottom:84px}'
+          '\n.elementor .elementor-element-63553737 .elementskit-section-title-wraper .elementskit-section-title{font-size:44px}'
+          '\n.elementor .elementor-element.elementor-element-4f2f5064{--width:70%}'
+          '\n@media(max-width:767px){.elementor .elementor-element.elementor-element-1e14807{--padding-top:40px;--padding-bottom:70px}'
+          '.elementor .elementor-element-63553737 .elementskit-section-title-wraper .elementskit-section-title{font-size:30px}'
+          '.elementor .elementor-element.elementor-element-4f2f5064{--width:100%}}\n')
 
     # --- página inicial
     body_start=home.index('<div data-elementor-type="wp-page"')
