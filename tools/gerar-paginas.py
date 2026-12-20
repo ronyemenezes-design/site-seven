@@ -22,8 +22,7 @@ def gerar(conteudo,saida,R,selo,titulo,texto,titulo_aba,descricao):
     # --- página inicial
     body_start=home.index('<div data-elementor-type="wp-page"')
     hero_ini=home.index('<span id="inicio"')
-    hero_fim=home.index('<span id="sobre"') if '<span id="sobre"' in home else home.index('<div class="elementor-element elementor-element-16ab9dbb')
-    hero_fim=home.index('<div class="elementor-element elementor-element-16ab9dbb')
+    hero_fim=re.compile(r'<div class="elementor-element elementor-element-\w+ [^"]*e-parent').search(home,hero_ini+50).start()
     foot_ini=home.rfind('<div',0,home.index('data-id="494a15c3"'))
     head=home[:body_start]; cab=home[body_start:hero_ini]; hero=home[hero_ini:hero_fim]; resto=home[foot_ini:]
 
