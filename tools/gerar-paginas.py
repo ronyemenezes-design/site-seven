@@ -49,6 +49,7 @@ def gerar(conteudo,saida,R,selo,titulo,texto,titulo_aba,descricao):
     page=re.sub(r'<title>.*?</title>','<title>'+titulo_aba+'</title>',page,1,re.S)
     page=re.sub(r'(<meta name="description" content=")[^"]*','\\1'+descricao,page,1)
     page=re.sub(r'<link rel="canonical"[^>]*>','',page)
+    page=page.replace('href="favicon.ico"','href="'+R+'favicon.ico"')
     page=page.replace('</head>','<style id="ferramenta-cnae">'+css+'</style>\n</head>',1)
     page=page.replace('</body>','<script>'+script+'</script>\n</body>',1)
     open(saida,'w',encoding='utf-8').write(page)
