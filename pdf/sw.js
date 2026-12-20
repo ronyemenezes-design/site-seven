@@ -1,6 +1,6 @@
-const CACHE='seven-app-v5';
-const SHELL=['./','index.html','style.css','app.js','scan-engine.js','number-pages.js','manifest.webmanifest','app-icon-192.png','app-icon-512.png','apple-touch-icon.png','seven-logo.png'];
-const ASSETS=new Set([...SHELL,'opencv.js','pdf-lib.min.js','jszip.min.js','pdf.min.js','pdf.worker.min.js','tesseract.min.js','tesseract-worker.min.js','docx.js','xlsx.js','heic-to.js','montserrat.ttf'].map(path=>new URL(path,self.registration.scope).pathname));
+const CACHE='seven-pdf-site-v1';
+const SHELL=['./','index.html','app.js','scan-engine.js','number-pages.js','app-icon-192.png','app-icon-512.png','apple-touch-icon.png'];
+const ASSETS=new Set([...SHELL,'opencv.js','pdf-lib.min.js','jszip.min.js','pdf.min.js','pdf.worker.min.js','tesseract.min.js','tesseract-worker.min.js','docx.js','xlsx.js','heic-to.js',].map(path=>new URL(path,self.registration.scope).pathname));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('seven-app-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{const url=new URL(event.request.url);if(event.request.method!=='GET'||url.origin!==self.location.origin||!ASSETS.has(url.pathname))return;event.respondWith(fetch(event.request).then(response=>{if(response.ok){const copy=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(event.request,copy)))}return response}).catch(async()=>{const cache=await caches.open(CACHE);return(await cache.match(event.request,{ignoreSearch:true}))||Response.error()}))});

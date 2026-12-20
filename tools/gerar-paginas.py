@@ -42,7 +42,7 @@ def gerar(conteudo,saida,R,selo,titulo,texto,titulo_aba,descricao):
     page=re.sub(r'(,\s*)(wp-content/)',r'\1'+R+r'\2',page)   # demais itens de srcset
     page=page.replace('"wp-content\\/','"'+R.replace('/','\\/')+'wp-content\\/')
     page=re.sub(r'url\((["\']?)(wp-content|wp-includes)/',r'url(\1'+R+r'\2/',page)
-    page=re.sub(r'href="(ferramentas/simples-nacional/|suporte/|privacidade/)"',lambda m:'href="'+R+m.group(1)+'"',page)
+    page=re.sub(r'href="(ferramentas/simples-nacional/|suporte/|privacidade/|pdf/)"',lambda m:'href="'+R+m.group(1)+'"',page)
     page=re.sub(r'href="#(inicio|sobre|servicos|contato|faq)"',r'href="'+R+r'#\1"',page)
     # título e descrição
     page=re.sub(r'<title>.*?</title>','<title>'+titulo_aba+'</title>',page,1,re.S)
@@ -74,3 +74,9 @@ if os.path.exists('tools/privacidade-conteudo.html'):
           'Como tratamos e protegemos os dados de quem acessa o nosso site, de acordo com a Lei Geral de Proteção de Dados (LGPD).',
           'Política de Privacidade | Seven Contabilidade',
           'Política de Privacidade do site da Seven Contabilidade, conforme a LGPD (Lei nº 13.709/2018).')
+if os.path.exists('tools/pdf-conteudo.html'):
+    gerar('tools/pdf-conteudo.html','pdf/index.html','../',
+          'Ferramentas Seven · gratuito','Seven PDF Studio',
+          'Junte, divida, digitalize, converta e reconheça texto em PDFs. Tudo é processado no seu navegador: nenhum documento é enviado para servidor.',
+          'Seven PDF Studio | Seven Contabilidade',
+          'Ferramenta gratuita da Seven Contabilidade para juntar, dividir, comprimir, numerar e converter PDFs, com reconhecimento de texto (OCR), direto no navegador.')
