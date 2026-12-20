@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://contecomseven.com.br/sitemap.xml
