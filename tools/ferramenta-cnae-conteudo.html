@@ -41,7 +41,9 @@ header nav a:hover,header nav a.ativo{color:var(--teal3)}
 .lista button{width:100%;text-align:left;font:inherit;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:12px 16px;cursor:pointer;display:flex;gap:14px;align-items:center;color:var(--navy)}
 .lista button:hover{border-color:var(--teal);box-shadow:0 4px 14px rgba(0,132,136,.12)}
 .lista .cod{font-weight:700;color:var(--teal);white-space:nowrap;font-variant-numeric:tabular-nums}
-.lista .desc{flex:1;font-size:15px}
+.lista .desc{flex:1;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.lista button{white-space:normal!important;line-height:1.4;height:auto!important;box-sizing:border-box;max-width:100%}
+@media(max-width:600px){.lista button{flex-wrap:wrap;gap:4px 12px;padding:12px 14px}.lista .desc{flex-basis:100%;font-size:14.5px}}
 .lista .mini{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;white-space:nowrap}
 .ficha{margin-top:26px;display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
 @media(max-width:900px){.ficha{grid-template-columns:1fr}}
@@ -101,6 +103,7 @@ footer a{color:#fff;text-decoration:none}
 .enq .chip{font-size:12.5px;font-weight:700;border-radius:20px;padding:4px 12px;background:var(--tealbg);color:var(--navy)}
 .enq .chip.sim{background:#FFF4D6;color:#9A6700}.enq .chip.nao{background:#E2F4EB;color:#0A7D4B}
 .enq table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.enq table{font-size:12px;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.enq td,.enq th{padding:5px 6px!important}}
 .enq th,.enq td{padding:7px 8px;border-bottom:1px solid var(--linha);text-align:right}
 .enq th:first-child,.enq td:first-child{text-align:left}
 .enq th{background:var(--fundo);font-weight:700}
