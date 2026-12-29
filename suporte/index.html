@@ -245,15 +245,16 @@ html{scroll-behavior:smooth}.seven-ancora{display:block;position:relative;top:-9
   <div class="baixar">
     <div>
       <h2 id="supTit">Baixe o Seven Acesso</h2>
-      <p id="supTxt">Programa de suporte remoto da Seven Contabilidade. Não precisa instalar: é só baixar, abrir e informar o número que aparecer ao nosso atendente.</p>
+      <p id="supTxt">Programa de suporte remoto da Seven Contabilidade. Instalado, ele abre sozinho junto com o Windows e fica sempre pronto para o atendimento. Basta informar o número que aparecer ao nosso atendente.</p>
     </div>
     <div>
-      <a class="btn-dl" id="btnPrincipal" href="https://github.com/ronyemenezes-design/remotedesk/releases/download/windows/SevenAcesso.exe">
+      <a class="btn-dl" id="btnPrincipal" href="https://github.com/ronyemenezes-design/remotedesk/releases/download/windows/SevenAcesso-Instalador.exe">
         <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>
-        <span><span id="btnRot">Baixar para Windows</span><small id="btnSub">SevenAcesso.exe</small></span>
+        <span><span id="btnRot">Instalar no Windows</span><small id="btnSub">SevenAcesso-Instalador.exe · recomendado</small></span>
       </a>
+      <div class="outros" id="semInstalar">Atendimento rápido, sem instalar: <a href="https://github.com/ronyemenezes-design/remotedesk/releases/download/windows/SevenAcesso.exe">baixar SevenAcesso.exe</a></div>
       <div class="outros">Outros sistemas:
-        <a href="https://github.com/ronyemenezes-design/remotedesk/releases/download/windows/SevenAcesso.exe">Windows</a>
+        <a href="https://github.com/ronyemenezes-design/remotedesk/releases/download/windows/SevenAcesso-Instalador.exe">Windows (instalador)</a>
         <a href="https://github.com/ronyemenezes-design/remotedesk/releases/download/mac/SevenAcesso-Mac-AppleSilicon.dmg">Mac (chip Apple M1 ou mais novo)</a>
         <a href="https://github.com/ronyemenezes-design/remotedesk/releases/download/mac/SevenAcesso-Mac-Intel.dmg">Mac (Intel)</a>
       </div>
@@ -262,9 +263,9 @@ html{scroll-behavior:smooth}.seven-ancora{display:block;position:relative;top:-9
 
   <h3 class="tit">Como funciona</h3>
   <div class="passos">
-    <div class="passo"><div class="num">1</div><b>Baixe o programa</b><p>Clique no botão acima. O arquivo vai para a pasta Downloads do seu computador.</p></div>
-    <div class="passo"><div class="num">2</div><b>Abra o arquivo</b><p>Dê dois cliques no arquivo baixado. Se aparecer algum aviso de segurança, veja logo abaixo como liberar.</p></div>
-    <div class="passo"><div class="num">3</div><b>Informe o seu número</b><p>O programa mostra um número de acesso. Passe esse número ao atendente da Seven e deixe a janela aberta durante o atendimento.</p></div>
+    <div class="passo"><div class="num">1</div><b>Baixe e instale</b><p>Clique no botão acima, abra o arquivo baixado e siga o instalador. Ele pede a confirmação do Windows uma única vez.</p></div>
+    <div class="passo"><div class="num">2</div><b>Pronto para sempre</b><p>O Seven Acesso abre sozinho sempre que o computador liga, minimizado na barra de tarefas. Se aparecer algum aviso de segurança, veja abaixo como liberar.</p></div>
+    <div class="passo"><div class="num">3</div><b>Informe o seu número</b><p>Abra o Seven Acesso pela barra de tarefas e passe o número de acesso ao atendente. O número é sempre o mesmo neste computador.</p></div>
   </div>
 
   <h3 class="tit">Apareceu um aviso? Veja como liberar</h3>
@@ -548,6 +549,7 @@ var ElementorProFrontendConfig = {"ajaxurl":"wp-admin\/admin-ajax.php","nonce":"
     $('btnRot').textContent=apple?'Baixar para Mac (chip Apple)':'Baixar para Mac (Intel)';
     $('btnSub').textContent=apple?'SevenAcesso-Mac-AppleSilicon.dmg':'SevenAcesso-Mac-Intel.dmg';
     $('avMac').parentNode.insertBefore($('avMac'),$('avWin'));
+    $('semInstalar').hidden=true;
   }
 })();
 </script>
